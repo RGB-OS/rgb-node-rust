@@ -1,0 +1,17 @@
+alias = "bob"
+data_dir = "./tmp"
+
+network = "Regtest"
+
+btc_rpc_address = "127.0.0.1:18443"
+btc_rpc_password = "dev"
+btc_rpc_user = "dev"
+
+indexer_address = "tcp://127.0.0.1:50001"
+proxy_host = "rpc://127.0.0.1:3000/json-rpc"
+
+mnemonic = ""
+xpub = ""
+account_xpub_vanilla = ""
+account_xpub_colored = ""
+master_fingerprint = ""

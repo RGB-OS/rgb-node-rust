@@ -1,0 +1,18 @@
+[package]
+edition = "2021"
+name = "api-core"
+version = "0.1.0"
+
+[dependencies]
+actix-cors.workspace = true
+actix-web.workspace = true
+actix-web-prom.workspace = true
+anyhow.workspace = true
+bigdecimal.workspace = true
+hex.workspace = true
+log.workspace = true
+num_enum.workspace = true
+prometheus.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true

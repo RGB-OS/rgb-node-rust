@@ -1,0 +1,19 @@
+[package]
+edition = "2021"
+name = "rgb-txman"
+version = "0.1.0"
+
+[dependencies]
+anyhow.workspace = true
+clap = { workspace = true, features = ["derive"] }
+env_logger.workspace = true
+log.workspace = true
+rgb-lib.workspace = true
+serde.workspace = true
+serde_valid = { version = "1.0.5", features = ["toml"] }
+tokio.workspace = true
+tokio-util.workspace = true
+
+[[bin]]
+name = "rgb-txman"
+path = "src/bin/rgb-txman.rs"

@@ -1,0 +1,4 @@
+/tmp
+/.env*
+/config.*.toml
+/todo.md

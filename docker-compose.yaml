@@ -1,0 +1,67 @@
+services:
+  bitcoind:
+    image: bitcoin/bitcoin:30-alpine
+    environment:
+      BITCOIN_DATA: /opt/bitcoind-data/
+    ports:
+      - "127.0.0.1:18443:18443"
+      - "127.0.0.1:18444:18444"
+    command:
+      -regtest
+      -txindex
+      -server
+      -rpcuser=dev
+      -rpcpassword=dev
+      -rpcbind=0.0.0.0
+      -rpcallowip=0.0.0.0/0
+
+  electrs:
+    image: registry.gitlab.com/hashbeam/docker/electrs:0.10.9
+    environment:
+      BTCHOST: "bitcoind"
+      BTCRPCPORT: "18443"
+      BTCP2PPORT: "18444"
+      BTCUSER: "dev"
+      BTCPASS: "dev"
+    ports:
+      - "127.0.0.1:50001:50001"
+    restart: always
+    depends_on:
+      - bitcoind
+
+  rgb_proxy:
+    image: ghcr.io/rgb-tools/rgb-proxy-server:0.3.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: always
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: dex
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.4.1
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+    command: >
+      redis-server
+      --save 86400 1
+      --appendonly yes
+      --appendfsync everysec
+      --dir /data
+      --dbfilename dump.rdb
+      --appendfilename appendonly.aof
+
+volumes:
+  pg_data: {}
+  redis_data: {}

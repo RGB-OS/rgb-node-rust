@@ -1,0 +1,22 @@
+[package]
+name = "rgb-uwallet"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix.workspace = true
+actix-web.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+mime_guess.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+env_logger.workspace = true
+log.workspace = true
+toml = "0.9.6"
+
+api-core = { path = "../api-core" }
+rgb-txman = {path = "../rgb-txman" }
+rgb-lib.workspace = true
